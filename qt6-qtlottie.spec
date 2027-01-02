@@ -7,6 +7,8 @@
 # Conditional build:
 # -- build targets
 %bcond_without	doc				# Documentation
+# -- features
+%bcond_without	pch				# pch (pre-compiled headers) in qmake
 # -- build system
 %bcond_with	samurai				# use ninja instead of samurai
 
@@ -214,7 +216,6 @@ export LDFLAGS="%{rpmldflags}"
 
 %cmake -B build \
 	-GNinja \
-	%{?with_ibmdb2:-DDB2_INCLUDE_DIR=%{_libdir}/clidriver/include} \
 	-DBUILD_SHARED_LIBS=ON \
 	-DBUILD_WITH_PCH=%{__ON_OFF pch} \
 	%{?with_samurai:-DCMAKE_MAKE_PROGRAM:FILEPATH=/usr/bin/samu} \
@@ -233,7 +234,6 @@ export LDFLAGS="%{rpmldflags}"
 	-DINSTALL_SYSCONFDIR=%{_sysconfdir}/qt6 \
 	-DINSTALL_TRANSLATIONSDIR=%{_datadir}/qt6/translations \
 	%{?with_samurai:-DNinja_EXECUTABLE:FILEPATH=/usr/bin/samu} \
-	%{?with_oci:-DOracle_INCLUDE_DIR=%{_includedir}/oracle/client} \
 	-DQT_BUILD_EXAMPLES=OFF \
 	-DQT_DISABLE_RPATH=TRUE \
 	-DQT_NO_FEATURE_AUTO_RESET=ON \
